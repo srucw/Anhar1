@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Love Page</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(#1a1a2e, #0b0b14);
+}
+
+/* زر الدخول */
+#mail {
+  font-size: 80px;
+  cursor: pointer;
+  color: pink;
+  transition: 0.3s;
+}
+
+#mail:active {
+  transform: scale(0.9);
+}
+
+/* نافذة كلمة السر */
+#login {
+  display: none;
+  position: absolute;
+  background: rgba(0,0,0,0.75);
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  color: white;
+}
+
+#login input {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+#enterBtn {
+  margin-top: 10px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: hotpink;
+  color: white;
+}
+
+/* الكرت */
+#card {
+  display: none;
+  width: 450px;
+  height: 280px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 30px rgba(255,255,255,0.25);
+}
+
+/* خلفية الصورة */
+#card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("https://img.magnific.com/photos-premium/valentin-fond-coeurs_160135-248.jpg?semt=ais_hybrid&w=740&q=80");
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.75);
+}
+
+/* النص */
+#content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  text-align: center;
+  top: 50%;
+  transform: translateY(-50%);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+}
+
+/* قلوب طايرة */
+.heart {
+  position: absolute;
+  font-size: 25px;
+  color: red;
+  animation: float 4s linear forwards;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-600px); opacity: 0; }
+}
+
+/* انفجار */
+.explode {
+  position: absolute;
+  font-size: 25px;
+  color: red;
+  animation: boom 1s ease-out forwards;
+}
+
+@keyframes boom {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(3) translateY(-200px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="mail">📩 اضغط هنا</div>
+
+<!-- كلمة السر -->
+<div id="login">
+  <h3>ادخل كلمة السر</h3>
+  <input type="password" id="pass" placeholder="••••">
+  <br>
+  <button id="enterBtn">دخول</button>
+</div>
+
+<!-- الكرت -->
+<div id="card">
+  <div id="content">
+    <h2>💌 رسالة لك</h2>
+    <p>أحبك ❤️</p>
+  </div>
+</div>
+
+<!-- الموسيقى -->
+<audio id="music" loop>
+  <source src="swing-lynn.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const mail = document.getElementById("mail");
+const login = document.getElementById("login");
+const card = document.getElementById("card");
+const enterBtn = document.getElementById("enterBtn");
+const pass = document.getElementById("pass");
+const music = document.getElementById("music");
+
+const correctPassword = "1234";
+
+mail.onclick = () => {
+  login.style.display = "block";
+};
+
+enterBtn.onclick = () => {
+  if (pass.value === correctPassword) {
+
+    login.style.display = "none";
+    mail.style.display = "none";
+    card.style.display = "block";
+
+    music.play();
+
+    explodeHearts();
+
+    for (let i = 0; i < 25; i++) {
+      setTimeout(createHeart, i * 80);
+    }
+
+  } else {
+    alert("كلمة السر غلط ❌");
+  }
+};
+
+function createHeart() {
+  const h = document.createElement("div");
+  h.classList.add("heart");
+  h.innerHTML = "❤️";
+
+  h.style.left = Math.random() * window.innerWidth + "px";
+  h.style.top = "80%";
+
+  document.body.appendChild(h);
+
+  setTimeout(() => h.remove(), 4000);
+}
+
+function explodeHearts() {
+  for (let i = 0; i < 30; i++) {
+    const h = document.createElement("div");
+    h.classList.add("explode");
+    h.innerHTML = "❤️";
+
+    h.style.left = (window.innerWidth / 2) + "px";
+    h.style.top = (window.innerHeight / 2) + "px";
+
+    document.body.appendChild(h);
+
+    setTimeout(() => h.remove(), 1000);
+  }
+}
+</script>
+
+</body>
+</html>
